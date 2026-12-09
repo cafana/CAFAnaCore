@@ -336,7 +336,7 @@ namespace ana
 
     if(w != 1) fSqrtErrs = false;
 
-    if(fType == kDense && StatErrorsEnabled() && fSumSq.size() == 0) fSumSq.resize(fData.size());
+    if(fType == kDense && StatErrorsEnabled() && fSumSq.size() == 0) fSumSq = Eigen::ArrayXd::Zero(fData.size());
 
     switch(fType){
     case kSparse:
@@ -349,7 +349,7 @@ namespace ana
       {
         fData[bin] += w;
         if(StatErrorsEnabled()){
-          if(fSumSq.size() == 0) fSumSq.resize(fData.size());
+          if(fSumSq.size() == 0) fSumSq = Eigen::ArrayXd::Zero(fData.size());
           fSumSq[bin] += w*w;
         }
       }
