@@ -340,7 +340,7 @@ namespace ana
 
     if(w != 1) fSqrtErrs = false;
 
-    if(fType == kDense && gStatErrs && fSumSq.size() == 0) fSumSq.resize(fData.size());
+    if(fType == kDense && gStatErrs && fSumSq.size() == 0) fSumSq = Eigen::ArrayXd::Zero(fData.size());
 
     switch(fType){
     case kSparse:
@@ -354,7 +354,7 @@ namespace ana
         const int bin = bins.FindBin(x);
         fData[bin] += w;
         if(gStatErrs){
-          if(fSumSq.size() == 0) fSumSq.resize(fData.size());
+          if(fSumSq.size() == 0) fSumSq = Eigen::ArrayXd::Zero(fData.size());
           fSumSq[bin] += w*w;
         }
       }
